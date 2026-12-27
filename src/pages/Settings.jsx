@@ -168,7 +168,7 @@ function Settings({ darkMode, setDarkMode, settingsProps }) {
           }
         }
       `}</style>
-      <div className="space-y-8 max-w-5xl mx-auto">
+      <div className="space-y-8 max-w-14xl mx-auto w-full px-12 sm:px-6 lg:px-8 py-10">
         <div>
           <h1 className={`text-4xl font-black ${textMain}`}>Settings</h1>
           <p className={`mt-1 ${textSub}`}>
@@ -456,6 +456,13 @@ function Settings({ darkMode, setDarkMode, settingsProps }) {
                 </p>
                 <p className={`text-xs ${textSub}`}>
                   Version 1.0.0 · Built with React + Tailwind
+                  
+                </p>
+                <p className={`text-xs ${textSub}`}>
+                  New Version Coming Soon!
+                </p>
+                <p className={`text-xs ${textSub}`}>
+                  all rights reserved © 2026
                 </p>
               </div>
 

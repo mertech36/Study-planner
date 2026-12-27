@@ -20,7 +20,7 @@ const QUOTES = [
   "Don't stop when you're tired. Stop when you're done.",
 ];
 
-const CONFETTI_COLORS = ["#a855f7", "#6366f1", "#22c55e", "#f59e0b", "#ec4899", "#3b82f6"];
+const CONFETTI_COLORS = ["#f97316", "#f59e0b", "#22c55e", "#f59e0b", "#ec4899", "#3b82f6"];
 
 const pad = (n) => String(n).padStart(2, "0");
 
@@ -166,7 +166,7 @@ function Modal({ isOpen, title, fields, onConfirm, onCancel, darkMode: dm }) {
           <button onClick={onCancel} className={`flex-1 py-3 rounded-2xl font-bold ${dm ? "bg-white/10 text-slate-300 hover:bg-white/20" : "bg-slate-100 text-slate-700 hover:bg-slate-200"}`}>
             Cancel
           </button>
-          <button onClick={() => onConfirm(values)} className="flex-1 bg-gradient-to-r from-purple-500 to-pink-500 text-white py-3 rounded-2xl font-bold flex items-center justify-center gap-2 hover:scale-[1.02] transition-all">
+          <button onClick={() => onConfirm(values)} className="flex-1 bg-gradient-to-r from-orange-500 to-amber-500 text-white py-3 rounded-2xl font-bold flex items-center justify-center gap-2 hover:scale-[1.02] transition-all">
             <FiCheck size={18} /> Save
           </button>
         </div>
@@ -232,7 +232,7 @@ function TimerSettingsModal({ isOpen, onClose, darkMode: dm, pomodoroMin, breakM
           </button>
           <button
             onClick={() => { onSave(vals.pom, vals.brk, vals.lng); onClose(); }}
-            className="flex-1 bg-gradient-to-r from-purple-500 to-indigo-600 text-white py-3 rounded-2xl font-bold flex items-center justify-center gap-2 hover:scale-[1.02] transition-all"
+            className="flex-1 bg-gradient-to-r from-orange-500 to-amber-500 text-white py-3 rounded-2xl font-bold flex items-center justify-center gap-2 hover:scale-[1.02] transition-all"
           >
             <FiCheck size={18} /> Apply
           </button>
@@ -255,8 +255,8 @@ function CircularTimer({ minutes, seconds, currentTotal, size = 320 }) {
     <svg width={size} height={size}>
       <defs>
         <linearGradient id="timerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#a855f7" />
-          <stop offset="100%" stopColor="#6366f1" />
+          <stop offset="0%" stopColor="#f97316" />
+          <stop offset="100%" stopColor="#f59e0b" />
         </linearGradient>
       </defs>
       <circle cx={c} cy={c} r={radius} fill="none" stroke="rgba(148,163,184,0.2)" strokeWidth="12" />
@@ -282,12 +282,12 @@ function TimerOverlay({
 
   return (
     <div className="fixed inset-0 z-[60] flex items-center justify-center">
-      <div className={`absolute inset-0 ${dm ? "bg-[#0a0f1e]" : "bg-gradient-to-br from-slate-100 via-blue-50 to-indigo-100"}`} />
+      <div className={`absolute inset-0 ${dm ? "bg-[#0a0f1e]" : "bg-gradient-to-br from-orange-50 via-amber-50 to-orange-100"}`} />
       <button
         aria-label="Close fullscreen timer" onClick={onClose}
         className={`absolute top-6 right-6 w-12 h-12 rounded-2xl flex items-center justify-center z-10 transition-all hover:scale-105 ${dm ? "bg-white/10 text-white hover:bg-white/20" : "bg-white text-slate-700 shadow-md hover:bg-slate-50"}`}
       >
-        <FiMinimize2 size={20} />
+        <FiMinimize2 size={18} />
       </button>
 
       <div className="relative flex flex-col items-center gap-8">
@@ -300,7 +300,7 @@ function TimerOverlay({
             <button
               key={label} onClick={action}
               className={`px-5 py-2 rounded-xl font-semibold text-sm transition-all hover:scale-105 ${timerMode === label
-                ? "bg-gradient-to-r from-purple-500 to-indigo-600 text-white shadow-lg"
+                ? "bg-gradient-to-r from-orange-500 to-amber-500 text-white shadow-lg"
                 : dm ? "bg-white/10 text-slate-400 hover:bg-white/20" : "bg-white/60 text-slate-500 hover:bg-white"}`}
             >
               {label}
@@ -315,7 +315,7 @@ function TimerOverlay({
             <h1 className={`text-8xl font-black tabular-nums ${dm ? "text-white" : "text-slate-900"}`}>
               {pad(minutes)}:{pad(seconds)}
             </h1>
-            <p className="text-purple-400 font-semibold mt-3 text-base">{modeLabel}</p>
+            <p className="text-orange-500 font-semibold mt-3 text-base">{modeLabel}</p>
           </div>
         </div>
 
@@ -323,7 +323,7 @@ function TimerOverlay({
           <button onClick={onReset} className={ghostBtn}><FiRotateCcw size={18} /> Reset</button>
           <button
             onClick={isRunning ? onPause : onStart}
-            className="bg-gradient-to-r from-purple-500 to-indigo-600 text-white px-12 py-4 rounded-2xl font-bold flex items-center gap-2 shadow-xl hover:scale-105 transition-all text-base"
+            className="bg-gradient-to-r from-orange-500 to-amber-500 text-white px-12 py-4 rounded-2xl font-bold flex items-center gap-2 shadow-xl hover:scale-105 transition-all text-base"
           >
             {isRunning ? <><FiPause size={18} /> Pause</> : <><FiPlay size={18} /> Start</>}
           </button>
@@ -333,7 +333,7 @@ function TimerOverlay({
         <div className="flex items-center gap-2">
           <span className={`text-sm ${dm ? "text-slate-500" : "text-slate-400"}`}>Focus</span>
           {Array.from({ length: 4 }).map((_, i) => (
-            <div key={i} className={`w-3.5 h-3.5 rounded-full transition-all ${i < completedDots ? "bg-purple-500" : dm ? "bg-white/15" : "bg-slate-300"}`} />
+            <div key={i} className={`w-3.5 h-3.5 rounded-full transition-all ${i < completedDots ? "bg-orange-500" : dm ? "bg-white/15" : "bg-slate-300"}`} />
           ))}
           <span className={`text-sm ${dm ? "text-slate-500" : "text-slate-400"}`}>{completedDots}/4</span>
         </div>
@@ -578,9 +578,9 @@ function Focus({ darkMode, setDarkMode, focusProps }) {
   const headerBtn = `rounded-2xl px-4 py-2.5 border transition-all flex items-center gap-2 font-semibold text-sm hover:scale-105 ${dm ? "bg-white/5 border-white/10 text-slate-300" : "bg-white border-slate-200 text-slate-600 shadow-sm"}`;
 
   const quickActions = [
-    { label: "Start Break", icon: <FiCoffee className="text-purple-400" size={22} />, bg: dm ? "bg-purple-500/10 hover:bg-purple-500/20" : "bg-purple-50 hover:bg-purple-100", action: startBreak },
-    { label: "Long Break", icon: <FiClock className="text-blue-400" size={22} />, bg: dm ? "bg-blue-500/10 hover:bg-blue-500/20" : "bg-blue-50 hover:bg-blue-100", action: startLongBreak },
-    { label: "Add Session", icon: <FiPlusCircle className="text-green-400" size={22} />, bg: dm ? "bg-green-500/10 hover:bg-green-500/20" : "bg-green-50 hover:bg-green-100", action: openAddSession },
+    { label: "Start Break", icon: <FiCoffee className="text-orange-500" size={18} />, bg: dm ? "bg-orange-500/10 hover:bg-orange-500/20" : "bg-orange-50 hover:bg-orange-100", action: startBreak },
+    { label: "Long Break", icon: <FiClock className="text-orange-500" size={18} />, bg: dm ? "bg-amber-500/10 hover:bg-orange-500/15" : "bg-amber-50 hover:bg-orange-100", action: startLongBreak },
+    { label: "Add Session", icon: <FiPlusCircle className="text-green-400" size={18} />, bg: dm ? "bg-green-500/10 hover:bg-green-500/20" : "bg-green-50 hover:bg-green-100", action: openAddSession },
   ];
 
   return (
@@ -612,10 +612,10 @@ function Focus({ darkMode, setDarkMode, focusProps }) {
 
       <div className="space-y-6">
         {/* HEADER */}
-        <div className="flex items-center justify-between">
-          <div>
-            <h1 className={`text-4xl font-black ${textMain}`}>
-              Focus Mode 🎯
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="min-w-0">
+            <h1 className={`text-2xl sm:text-3xl font-black tracking-tight ${textMain}`}>
+              Focus Mode 
               {isRunning && <span className="ml-3 text-sm font-semibold text-green-400 animate-pulse">● Running</span>}
             </h1>
             <p className={`mt-1 ${textSub}`}>Stay focused, stay consistent.</p>
@@ -628,16 +628,16 @@ function Focus({ darkMode, setDarkMode, focusProps }) {
               <FiMaximize2 size={16} /> Fullscreen
             </button>
             <button onClick={() => setDarkMode(!dm)} className={headerBtn}>
-              {dm ? "☀️ Light" : "🌙 Dark"}
+              {dm ? "☀️ " : "🌙 "}
             </button>
           </div>
         </div>
 
         {/* MAIN GRID */}
-        <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
-          <div className="xl:col-span-2 space-y-5">
+        <div className="grid grid-cols-1 xl:grid-cols-3 gap-5 lg:gap-6">
+          <div className="min-w-0 xl:col-span-2 space-y-5">
             {/* TIMER / STOPWATCH CARD */}
-            <div className={`rounded-[32px] p-8 ${card}`}>
+            <div className={`rounded-[28px] sm:rounded-[32px] p-4 sm:p-8 ${card}`}>
               <div className="flex items-center justify-between mb-8">
                 {stopwatchOpen ? (
                   <div className="flex items-center gap-3">
@@ -657,7 +657,7 @@ function Focus({ darkMode, setDarkMode, focusProps }) {
                       <button
                         key={label} onClick={action}
                         className={`px-5 py-2 rounded-xl font-semibold text-sm transition-all ${timerMode === label
-                          ? "bg-gradient-to-r from-purple-500 to-indigo-600 text-white shadow-lg"
+                          ? "bg-gradient-to-r from-orange-500 to-amber-500 text-white shadow-lg"
                           : dm ? "bg-white/10 text-slate-400 hover:bg-white/20" : "bg-slate-100 text-slate-500 hover:bg-slate-200"}`}
                       >
                         {label}
@@ -669,7 +669,7 @@ function Focus({ darkMode, setDarkMode, focusProps }) {
                   onClick={() => (stopwatchOpen ? setStopwatchOpen(false) : setTimerOverlay(true))}
                   title={stopwatchOpen ? "Close stopwatch" : "Expand timer"}
                   aria-label={stopwatchOpen ? "Close stopwatch" : "Expand timer"}
-                  className={`w-10 h-10 rounded-2xl flex items-center justify-center transition-all hover:scale-110 ${dm ? "bg-white/10 text-slate-300 hover:bg-purple-500/30 hover:text-purple-300" : "bg-slate-100 text-slate-500 hover:bg-purple-100 hover:text-purple-600"}`}
+                  className={`w-10 h-10 rounded-2xl flex items-center justify-center transition-all hover:scale-110 ${dm ? "bg-white/10 text-slate-300 hover:bg-orange-500/30 hover:text-orange-400" : "bg-slate-100 text-slate-500 hover:bg-orange-100 hover:text-orange-600"}`}
                 >
                   {stopwatchOpen ? <FiX size={17} /> : <FiMaximize2 size={17} />}
                 </button>
@@ -732,7 +732,7 @@ function Focus({ darkMode, setDarkMode, focusProps }) {
                       <h1 className={`text-6xl font-black tabular-nums ${textMain}`}>
                         {pad(minutes)}:{pad(seconds)}
                       </h1>
-                      <p className="text-purple-400 font-semibold mt-2 text-sm">{modeLabel}</p>
+                      <p className="text-orange-500 font-semibold mt-2 text-sm">{modeLabel}</p>
                     </div>
                   </div>
                   <div className="flex gap-4 mt-6">
@@ -741,7 +741,7 @@ function Focus({ darkMode, setDarkMode, focusProps }) {
                     </button>
                     <button
                       onClick={isRunning ? pauseTimer : startTimer}
-                      className="bg-gradient-to-r from-purple-500 to-indigo-600 text-white px-10 py-3 rounded-2xl font-bold flex items-center gap-2 shadow-lg hover:scale-105 transition-all"
+                      className="bg-gradient-to-r from-orange-500 to-amber-500 text-white px-10 py-3 rounded-2xl font-bold flex items-center gap-2 shadow-lg hover:scale-105 transition-all"
                     >
                       {isRunning ? <><FiPause /> Pause</> : <><FiPlay /> Start</>}
                     </button>
@@ -752,7 +752,7 @@ function Focus({ darkMode, setDarkMode, focusProps }) {
                   <div className="flex items-center gap-2 mt-5">
                     <span className={`text-sm ${textMuted}`}>Focus</span>
                     {Array.from({ length: 4 }).map((_, i) => (
-                      <div key={i} className={`w-3 h-3 rounded-full transition-all ${i < completedDots ? "bg-purple-500" : dm ? "bg-white/15" : "bg-slate-200"}`} />
+                      <div key={i} className={`w-3 h-3 rounded-full transition-all ${i < completedDots ? "bg-orange-500" : dm ? "bg-white/15" : "bg-slate-200"}`} />
                     ))}
                     <span className={`text-sm ${textMuted}`}>{completedDots}/4</span>
                   </div>
@@ -761,9 +761,9 @@ function Focus({ darkMode, setDarkMode, focusProps }) {
             </div>
 
             {/* QUICK ACTIONS */}
-            <div className={`rounded-[32px] p-7 ${card}`}>
+            <div className={`rounded-[28px] sm:rounded-[32px] p-5 sm:p-7 ${card}`}>
               <div className="flex items-center gap-3 mb-5">
-                <FiZap className="text-yellow-500" size={20} />
+                <FiZap className="text-yellow-500" size={18} />
                 <h2 className={`text-2xl font-black ${textMain}`}>Quick Actions</h2>
               </div>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -779,7 +779,7 @@ function Focus({ darkMode, setDarkMode, focusProps }) {
                     ? dm ? "bg-orange-500/30 ring-2 ring-orange-400/40" : "bg-orange-100 ring-2 ring-orange-300"
                     : dm ? "bg-orange-500/10 hover:bg-orange-500/20" : "bg-orange-50 hover:bg-orange-100"}`}
                 >
-                  <FiClock className="text-orange-400" size={22} />
+                  <FiClock className="text-orange-400" size={18} />
                   <span className={`font-semibold text-sm ${textSub}`}>Stopwatch</span>
                 </button>
               </div>
@@ -802,7 +802,7 @@ function Focus({ darkMode, setDarkMode, focusProps }) {
                       <span className={`font-bold text-sm ${textSub}`}>{session.time}</span>
                       <button
                         aria-label="Edit session" onClick={() => openEditSession(index)}
-                        className={`p-1.5 rounded-xl transition-all ${dm ? "bg-blue-500/20 text-blue-400 hover:bg-blue-500/30" : "bg-blue-100 text-blue-500 hover:bg-blue-200"}`}
+                        className={`p-1.5 rounded-xl transition-all ${dm ? "bg-orange-500/15 text-orange-500 hover:bg-orange-500/25" : "bg-orange-100 text-orange-600 hover:bg-orange-200"}`}
                       >
                         <FiEdit3 size={13} />
                       </button>
@@ -818,7 +818,7 @@ function Focus({ darkMode, setDarkMode, focusProps }) {
               </div>
               <div className={`flex justify-between mt-5 pt-4 border-t ${divider}`}>
                 <span className={`text-sm ${textSub}`}>Total Focus Time</span>
-                <span className="font-black text-blue-400 text-sm">
+                <span className="font-black text-orange-500 text-sm">
                   {Math.floor(totalFocusTime / 60)}h {Math.round(totalFocusTime % 60)}m
                 </span>
               </div>
@@ -833,17 +833,17 @@ function Focus({ darkMode, setDarkMode, focusProps }) {
                 <h2 className={`text-xl font-black ${goalReached ? "text-green-400" : textMain}`}>
                   Daily Goal {goalReached && "🎉"}
                 </h2>
-                <button onClick={openEditGoal} className={`font-bold text-sm hover:underline ${goalReached ? "text-green-400" : "text-purple-400"}`}>
+                <button onClick={openEditGoal} className={`font-bold text-sm hover:underline ${goalReached ? "text-green-400" : "text-orange-500"}`}>
                   Edit goal
                 </button>
               </div>
-              <h1 className={`text-4xl font-black transition-colors duration-500 ${goalReached ? "text-green-400" : "text-blue-400"}`}>
+              <h1 className={`text-4xl font-black transition-colors duration-500 ${goalReached ? "text-green-400" : "text-orange-500"}`}>
                 {focusLabel} <span className={`text-xl ${textMuted}`}>/ {goalLabel}</span>
               </h1>
               <div className={`w-full h-3 rounded-full overflow-hidden mt-4 ${dm ? "bg-white/10" : "bg-slate-100"}`}>
                 <div
                   style={{ width: `${goalProgress}%` }}
-                  className={`h-full rounded-full transition-all duration-500 ${goalReached ? "bg-gradient-to-r from-green-400 to-emerald-500" : "bg-gradient-to-r from-purple-500 to-blue-500"}`}
+                  className={`h-full rounded-full transition-all duration-500 ${goalReached ? "bg-gradient-to-r from-green-400 to-emerald-500" : "bg-gradient-to-r from-orange-500 to-amber-500"}`}
                 />
               </div>
               <p className={`text-xs mt-2 font-semibold ${goalReached ? "text-green-400" : textMuted}`}>
@@ -852,7 +852,7 @@ function Focus({ darkMode, setDarkMode, focusProps }) {
             </div>
 
             {/* MOTIVATION */}
-            <div className="bg-gradient-to-br from-purple-500 to-indigo-600 rounded-[32px] p-6 shadow-xl text-white">
+            <div className="bg-gradient-to-br from-orange-500 to-amber-500 rounded-[32px] p-6 shadow-xl text-white">
               <h2 className="text-lg font-black mb-3">Daily Motivation</h2>
               <p className="text-sm italic leading-relaxed opacity-90">"{quote}"</p>
             </div>
