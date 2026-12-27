@@ -8,7 +8,9 @@ export default async function handler(req, res) {
     const apiKey = process.env.GROQ_API_KEY;
 
     if (!apiKey) {
-      return res.status(500).json({ error: "API key is not configured." });
+      return res.status(500).json({
+        error: "API key is not configured.",
+      });
     }
 
     const { messages } = req.body || {};
@@ -34,7 +36,7 @@ export default async function handler(req, res) {
           Authorization: `Bearer ${apiKey}`,
         },
         body: JSON.stringify({
-          model: "llama-3.3-70b-versatile",
+          model: "openai/gpt-oss-20b",
           messages: [
             {
               role: "system",
@@ -54,7 +56,7 @@ export default async function handler(req, res) {
     if (!response.ok) {
       console.error("Groq API error:", data);
       return res.status(response.status).json({
-        error: "AI service request failed.",
+        error: data?.error?.message || "AI service request failed.",
       });
     }
 
@@ -63,6 +65,8 @@ export default async function handler(req, res) {
     });
   } catch (error) {
     console.error("API error:", error);
-    return res.status(500).json({ error: "Internal server error." });
+    return res.status(500).json({
+      error: "Internal server error.",
+    });
   }
 }
